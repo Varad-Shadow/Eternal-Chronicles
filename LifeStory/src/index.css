@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: linear-gradient(135deg, #FDFBF7 0%, #F4EFEB 100%);
+    background-attachment: fixed;
+    color: #2C3539;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+  }
+
+  ::selection {
+    background: rgba(197, 160, 89, 0.3); /* Antique Gold selection */
+    color: #2C3539;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #FDFBF7;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C5A059;
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #9CAF88;
+  }
+}
+
+@layer components {
+  /* Layout Wrapper */
+  .magic-page {
+    @apply relative min-h-screen overflow-hidden flex flex-col;
+  }
+
+  /* Light Glassmorphic Panel */
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 8px 32px 0 rgba(197, 160, 89, 0.15); /* Soft diffuse gold drop-shadow */
+    @apply rounded-3xl p-8 md:p-12 w-full max-w-3xl mx-auto z-10 relative transition-all duration-300;
+  }
+  
+  .glass-panel:hover {
+    border-color: rgba(197, 160, 89, 0.3); /* Glows Antique Gold on hover */
+    box-shadow: 0 12px 40px 0 rgba(197, 160, 89, 0.25);
+  }
+
+  /* Text Inputs */
+  .magic-input {
+    @apply w-full bg-transparent text-[#2C3539] placeholder-gray-500 text-lg transition-all duration-500 resize-none outline-none;
+    font-family: 'Inter', sans-serif;
+    padding: 1rem 0;
+    border-bottom: 2px solid rgba(197, 160, 89, 0.3);
+    min-height: 80px; /* Base height for smooth expansion */
+  }
+  
+  .magic-input:focus {
+    border-bottom-color: #C5A059; /* Antique Gold */
+    box-shadow: 0 4px 15px -10px #C5A059;
+    min-height: 140px; /* Smooth height expansion */
+  }
+
+  /* Generate Button */
+  .btn-magic {
+    @apply relative inline-flex items-center justify-center gap-2 font-bold text-white uppercase tracking-widest overflow-hidden;
+    font-family: 'Cinzel', serif;
+    padding: 1rem 2.5rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #C5A059, #E1C588, #C5A059);
+    background-size: 200% auto;
+    box-shadow: 0 0 15px rgba(197, 160, 89, 0.4), inset 0 0 10px rgba(255, 255, 255, 0.2);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+
+  .btn-magic:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(197, 160, 89, 0.6), inset 0 0 15px rgba(255, 255, 255, 0.4);
+    animation: shimmer 2.5s linear infinite;
+  }
+  
+  .btn-magic:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+    background: #C5A059;
+  }
+
+  /* Storybook View specific styles */
+  .storybook-page {
+    @apply min-h-screen bg-[#FDFBF7] text-[#2C3539] relative overflow-hidden;
+  }
+  
+  /* Simulating paper texture with SVG/CSS gradient */
+  .storybook-paper {
+    background-color: #FDFBF7;
+    background-image: 
+      radial-gradient(circle at 100% 150%, #F4EFEB 24%, transparent 24%),
+      radial-gradient(circle at 0% 150%, #F4EFEB 24%, transparent 24%);
+    box-shadow: inset 0 0 60px rgba(197, 160, 89, 0.05);
+    @apply p-8 md:p-16 max-w-5xl mx-auto rounded-xl mt-8 mb-8 relative z-10;
+  }
+
+  .story-heading {
+    @apply text-4xl md:text-5xl font-bold mb-8 text-center;
+    font-family: 'Playfair Display', serif;
+    color: #2C3539;
+  }
+
+  .story-content {
+    @apply text-lg leading-relaxed text-[#2C3539];
+    font-family: 'Lora', serif;
+  }
+
+  .story-content p {
+    @apply mb-6;
+  }
+
+  /* Drop cap for first paragraph */
+  .story-content > p:first-of-type::first-letter {
+    @apply text-6xl float-left mr-3 mt-1 leading-none;
+    font-family: 'Cinzel', serif;
+    color: #C5A059;
+  }
+
+  /* Divider */
+  .ornate-divider {
+    @apply w-full h-12 my-12;
+    background: url('data:image/svg+xml;utf8,<svg width="100" height="20" viewBox="0 0 100 20" xmlns="http://www.w3.org/2000/svg"><path d="M0 10 Q 25 20, 50 10 T 100 10" fill="none" stroke="%23C5A059" stroke-width="1.5" stroke-dasharray="4,4"/></svg>') repeat-x center;
+    opacity: 0.8;
+  }
+}

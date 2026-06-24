@@ -1,0 +1,574 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   ChronicleGlass — Premium Animation Stylesheet
+   Philosophy:
+     · No clunky CSS keyframes for large elements — GSAP drives all motion
+     · Only transform / opacity on GPU-composited layers
+     · will-change declared only where truly needed (not sprinkled everywhere)
+     · CSS handles: page-turn, knit-on reveal, button shimmer, static states
+═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Root layout ─────────────────────────────────────────────────────────── */
+.chronicle-root {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #080a06;   /* Very deep, slightly warm black */
+  font-family: 'Georgia', 'Times New Roman', serif;
+  color: #fff;
+  user-select: none;
+}
+
+/* ─── Background parallax wrapper ────────────────────────────────────────── */
+.bg-parallax-root {
+  position: absolute;
+  inset: -40px;          /* extra 40px on all sides for parallax headroom */
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ─── Forest photo ────────────────────────────────────────────────────────── */
+.bg-photo {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 30%;  /* show more foliage */
+  background-repeat: no-repeat;
+  transform-origin: center bottom;
+}
+
+/* ─── Atmospheric layers (all pointer-events:none overlays) ──────────────── */
+
+.bg-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 80% at 50% 40%,
+    transparent 30%,
+    rgba(5, 7, 4, 0.55) 75%,
+    rgba(5, 7, 4, 0.88) 100%
+  );
+}
+
+.bg-bottom-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 45%,
+    rgba(8, 10, 6, 0.60) 72%,
+    rgba(8, 10, 6, 0.92) 100%
+  );
+}
+
+.bg-warm-wash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    130deg,
+    rgba(180, 130, 40, 0.08) 0%,
+    rgba(210, 175, 80, 0.05) 40%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+}
+
+/* ─── Crepuscular Rays ───────────────────────────────────────────────────── */
+.crepuscular-rays {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(108deg, transparent 0%,  rgba(255,220,100,0.18) 28%, transparent 38%),
+    linear-gradient(115deg, transparent 10%, rgba(255,210, 80,0.12) 35%, transparent 47%),
+    linear-gradient(102deg, transparent 5%,  rgba(255,230,120,0.09) 22%, transparent 34%);
+  transform-origin: 35% 0%;   /* rays fan from upper-left */
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* ─── Main panel ─────────────────────────────────────────────────────────── */
+.manuscript-panel {
+  position: relative;
+  z-index: 10;
+  width: 95%;
+  max-width: 1300px;
+  min-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  padding: 2.5rem 3rem 2rem;
+  background: transparent;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────── */
+.panel-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+/* ─── Brand lockup ───────────────────────────────────────────────────────── */
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.brand-name {
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  color: rgba(253, 230, 138, 0.75);
+}
+
+/* ─── Title block ────────────────────────────────────────────────────────── */
+.title-block {
+  flex: 1;
+  text-align: center;
+}
+
+.main-title {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-weight: 300;
+  font-size: clamp(2.2rem, 5.5vw, 4.5rem);
+  letter-spacing: 0.18em;
+  color: #fff;
+  text-shadow:
+    0 0  40px rgba(255, 220, 100, 0.25),
+    0 4px 14px rgba(0, 0, 0, 0.80),
+    0 2px  6px rgba(0, 0, 0, 0.60);
+  line-height: 1.1;
+}
+
+/* ─── Hero copy ──────────────────────────────────────────────────────────── */
+.hero-copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem 0 2rem;
+}
+
+.hero-heading {
+  font-family: 'Georgia', serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  color: rgba(255, 248, 220, 0.95);
+  text-shadow:
+    0 0 30px rgba(255, 200, 60, 0.2),
+    0 3px 10px rgba(0, 0, 0, 0.9);
+  margin: 0;
+}
+
+.hero-sub {
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  font-size: clamp(0.78rem, 1.3vw, 0.98rem);
+  color: rgba(255, 235, 180, 0.70);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+  max-width: 440px;
+  text-align: center;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ─── Knit-on text reveal ─────────────────────────────────────────────────── */
+.knit-text span {
+  opacity: 0;
+  display: inline-block;
+  animation: knit-in 0.9s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes knit-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Book + CTA wrapper ─────────────────────────────────────────────────── */
+.book-cta-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   ULTRA-PREMIUM 3D STORYBOOK (GSAP Articulated)
+   High-fidelity textures, dynamic shadows, and 2-segment organic bending.
+───────────────────────────────────────────────────────────────────────────── */
+
+.book-scene-3d {
+  position: relative;
+  width: 660px;
+  height: 250px;
+  perspective: 2000px;
+  perspective-origin: 50% 25%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  overflow: visible;
+  margin-bottom: 3.5rem;
+}
+
+/* Heavy, Cinematic Book Covers */
+.book-cover {
+  position: absolute;
+  bottom: -6px;
+  width: 335px;
+  height: 255px;
+  background: #110c07;
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: 
+    0 25px 50px rgba(0,0,0,0.9), 
+    inset 0 3px 8px rgba(255,255,255,0.06),
+    inset -3px 0 10px rgba(0,0,0,0.8);
+}
+.book-cover-left {
+  left: -5px;
+  transform-origin: right center;
+  transform: rotateY(3deg);
+  border-radius: 14px 4px 4px 14px;
+  box-shadow: 
+    0 25px 50px rgba(0,0,0,0.9), 
+    inset 0 3px 8px rgba(255,255,255,0.06),
+    inset 3px 0 10px rgba(0,0,0,0.8);
+}
+.book-cover-right {
+  right: -5px;
+  transform-origin: left center;
+  transform: rotateY(-3deg);
+}
+.book-spine-3d {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 258px;
+  background: linear-gradient(to right, #050302 0%, #1c130b 20%, #2a1e14 50%, #1c130b 80%, #050302 100%);
+  border-radius: 6px;
+  z-index: -1;
+  box-shadow: 0 10px 40px rgba(0,0,0,1);
+}
+
+/* Static Base Spreads */
+.static-page {
+  position: absolute;
+  bottom: 0;
+  width: 325px;
+  height: 245px;
+  background: #ede6d3; /* Premium warm ivory paper */
+  overflow: hidden;
+  z-index: 1;
+}
+.static-page-left {
+  left: 5px;
+  transform-origin: right center;
+  transform: rotateY(1deg);
+  border-radius: 8px 2px 2px 8px;
+  box-shadow: inset 15px 0 30px rgba(0,0,0,0.04), inset -40px 0 40px rgba(0,0,0,0.18);
+}
+.static-page-right {
+  right: 5px;
+  transform-origin: left center;
+  transform: rotateY(-1deg);
+  border-radius: 2px 8px 8px 2px;
+  box-shadow: inset -15px 0 30px rgba(0,0,0,0.04), inset 40px 0 40px rgba(0,0,0,0.18);
+}
+
+/* Center Crease Shadow */
+.book-crease-shadow {
+  position: absolute;
+  top: 0; bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  background: linear-gradient(to right, 
+    transparent 0%, 
+    rgba(0,0,0,0.35) 45%, 
+    rgba(0,0,0,0.60) 50%, 
+    rgba(0,0,0,0.35) 55%, 
+    transparent 100%);
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Articulated Turning Pages */
+.page-turn-wrapper {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 325px;
+  height: 245px;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+
+.page-segment {
+  position: absolute;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+.page-segment-1 {
+  left: 0;
+  width: 162.5px; /* Exactly half of 325px */
+}
+.page-segment-2 {
+  left: 162.5px;
+  width: 162.5px;
+}
+
+/* 3D Faces */
+.page-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.page-front {
+  background: #f4efdf;
+  transform: rotateY(0deg) translateZ(0.2px);
+}
+.page-back {
+  background: #e3d8c1; /* Aged, slightly darker underside */
+  transform: rotateY(180deg) translateZ(0.2px);
+}
+
+/* Rounded corners for the outer edges */
+.page-front-edge {
+  border-radius: 0 6px 6px 0;
+}
+.page-back-edge {
+  /* Reversed because of 180deg rotation */
+  border-radius: 6px 0 0 6px;
+}
+
+/* Paper Texturing & Lines */
+.page-texture {
+  position: absolute;
+  inset: 0;
+  padding: 24px;
+  background-image: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 40%, rgba(0,0,0,0.03) 100%);
+  display: flex;
+  flex-direction: column;
+}
+.back-texture {
+  background-image: linear-gradient(225deg, rgba(0,0,0,0.05) 0%, transparent 60%, rgba(255,255,255,0.1) 100%);
+}
+
+.book-lines-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 15px;
+  flex: 1;
+}
+.book-line-bar {
+  height: 4.5px;
+  background: rgba(50, 35, 15, 0.16);
+  border-radius: 2px;
+}
+.page-ornament {
+  font-size: 10px;
+  text-align: center;
+  color: rgba(120, 90, 40, 0.35);
+  letter-spacing: 0.4em;
+  margin-bottom: 8px;
+}
+.page-number {
+  text-align: center;
+  font-family: 'Georgia', serif;
+  font-size: 11px;
+  font-style: italic;
+  color: rgba(60, 45, 25, 0.4);
+  margin-top: 10px;
+}
+
+/* Dynamic GSAP Shadows */
+.shadow-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,1);
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+/* Fine-tuned shadow gradients to simulate ambient occlusion & curl */
+.shadow-spine-inner {
+  background: linear-gradient(to right, rgba(0,0,0,0.4) 0%, transparent 100%);
+}
+.shadow-spine-outer {
+  background: linear-gradient(to left, rgba(0,0,0,0.4) 0%, transparent 100%);
+}
+.shadow-edge {
+  background: linear-gradient(to left, rgba(0,0,0,0.15) 0%, transparent 60%);
+}
+.shadow-edge-back {
+  background: linear-gradient(to right, rgba(0,0,0,0.15) 0%, transparent 60%);
+}
+
+/* ─── CTA Button ─────────────────────────────────────────────────────────── */
+.cta-button {
+  position: relative;
+  z-index: 20;
+  padding: 1.05rem 3.2rem;
+  font-family: 'Georgia', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 190, 0.92);
+  background: rgba(20, 14, 6, 0.72);
+  border: 1px solid rgba(212, 175, 55, 0.40);
+  border-radius: 6px;
+  cursor: pointer;
+  overflow: hidden;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.70),
+    inset 0 1px 0 rgba(255, 220, 100, 0.10);
+  transition:
+    background   0.55s ease,
+    border-color 0.55s ease,
+    box-shadow   0.55s ease,
+    color        0.35s ease,
+    transform    0.3s  cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cta-button:hover {
+  background:    rgba(28, 20, 8, 0.88);
+  border-color:  rgba(212, 175, 55, 0.70);
+  color:         #fde68a;
+  transform:     translateY(-3px);
+  box-shadow:
+    0 8px 36px rgba(0, 0, 0, 0.75),
+    0 0 20px  rgba(212, 175, 55, 0.18),
+    inset 0 0 16px rgba(212, 175, 55, 0.10);
+}
+
+.cta-button:active {
+  transform: translateY(0px);
+}
+
+/* Shimmer sweep on hover */
+.cta-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255, 220, 100, 0.14) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+
+.cta-button:hover .cta-glow {
+  transform: translateX(100%);
+}
+
+.cta-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Archetype footer ───────────────────────────────────────────────────── */
+.archetype-footer {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* Strict 4-column row */
+  gap: 1rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background: linear-gradient(to bottom, transparent, rgba(20, 25, 15, 0.4) 30%, rgba(20, 25, 15, 0.7) 100%);
+  border-top: 1px solid rgba(253, 230, 138, 0.15);
+  margin-top: auto; /* Push to bottom of panel */
+  z-index: 20;
+  backdrop-filter: blur(4px);
+  width: 100%;
+}
+
+.archetype-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  transition: transform 0.3s ease;
+  min-width: 0; /* allows shrinking */
+}
+
+.archetype-pill:hover {
+  transform: translateY(-5px);
+}
+
+.archetype-title {
+  color: #ffde59;
+  font-weight: 800;
+  font-family: 'Georgia', serif;
+  font-size: clamp(0.7rem, 1vw, 0.95rem); /* Smaller to fit one row */
+  text-shadow: 0 0 10px rgba(255, 222, 89, 0.3), 0 2px 4px rgba(0, 0, 0, 0.8);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.archetype-desc {
+  color: rgba(255, 255, 255, 0.8);
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(0.6rem, 0.8vw, 0.75rem); /* Smaller to fit one row */
+  max-width: 100%;
+  line-height: 1.2;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+/* ─── Compatibility stubs (kept for QuizCard / StoryBook if they use these) ─ */
+.write-on-path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: write-on 10s forwards cubic-bezier(0.25, 1, 0.5, 1);
+}
+@keyframes write-on { to { stroke-dashoffset: 0; } }
+
+.watercolor-text {
+  background: linear-gradient(to right, #2dd4bf 0%, #0d9488 100%);
+  -webkit-background-clip: text;
+  color: transparent;
+  background-size: 200% 100%;
+  animation: watercolor-fill 10s forwards ease-out;
+}
+@keyframes watercolor-fill {
+  0%   { background-position: 100% 0; }
+  100% { background-position: 0 0; }
+}
+
+.clock-spin {
+  transform-origin: center;
+  animation: spin-slow 20s linear infinite;
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+
+.fiber-pulse {
+  animation: pulse-fiber 6s infinite alternate ease-in-out;
+}
+@keyframes pulse-fiber {
+  0%   { opacity: 0.5; filter: saturate(100%); }
+  100% { opacity: 1;   filter: saturate(200%) drop-shadow(0 0 10px rgba(244,63,94,0.6)); }
+}
