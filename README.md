@@ -16,7 +16,7 @@ Welcome to **Eternal Chronicles**! A magical web application that allows users t
 
 Eternal Chronicles consists of three main components:
 
-- **LifeStory**: A modern, magical frontend built with React, Vite, Three.js, and GSAP for immersive storytelling.
+- **LifeStory**: A modern, magical looking frontend built with React, Vite, Three.js, and GSAP for immersive storytelling.
 - **Client**: An alternative frontend interface utilizing React, Tailwind CSS, Framer Motion, and GSAP.
 - **Server**: A robust backend powered by Node.js, Express, and MongoDB (Mongoose) to securely store and retrieve user stories.
 
